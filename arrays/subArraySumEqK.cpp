@@ -25,6 +25,7 @@ int Bruteforce1(vector<int>&arr,int key){
 //T.C = O(n) s.c=O(n)
 int subarraysum(vector<int>&arr,int key){
     vector<int>ps(arr.size(),0);
+    
     ps[0] = arr[0];
     int count = 0;
     for (size_t i = 1; i < arr.size(); i++)
@@ -32,20 +33,21 @@ int subarraysum(vector<int>&arr,int key){
         /* code */
         ps[i]=ps[i-1]+arr[i];
     }
+    //Define map
     unordered_map<int,int>mp;
   
     for (size_t i = 0; i < arr.size(); i++)
     {
         int require = ps[i] - key;
-
+        //prefix sum equal to k
         if(ps[i] == key){
             count++;
         }
-        
+        //Checking require value frequency present in map
         if(mp.find(require) != mp.end()){
                 count += mp[require];
         }
-        
+        //If not present then add it and giving there initial frequency 0.
         if(mp.find(ps[i]) == mp.end()){
             mp[ps[i]] = 0;
         }
